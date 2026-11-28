@@ -7,7 +7,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "local-only-change-this-key")
 DEBUG = os.environ.get("DJANGO_DEBUG", "false").lower() == "true"
 ALLOWED_HOSTS = [host.strip() for host in os.environ.get(
-    "DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost,testserver"
+    "DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost,testserver,.vercel.app"
 ).split(",") if host.strip()]
 
 INSTALLED_APPS = [
@@ -72,7 +72,10 @@ STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-CORS_ALLOWED_ORIGINS = [origin.strip() for origin in os.environ.get("CORS_ALLOWED_ORIGINS", "http://127.0.0.1:4173,http://localhost:4173").split(",") if origin.strip()]
+CORS_ALLOWED_ORIGINS = [origin.strip() for origin in os.environ.get(
+    "CORS_ALLOWED_ORIGINS",
+    "http://127.0.0.1:4173,http://localhost:4173,https://northstar-warehouse-ui.vercel.app",
+).split(",") if origin.strip()]
 CORS_ALLOW_HEADERS = ["accept", "authorization", "content-type", "origin", "user-agent", "x-csrftoken", "x-requested-with"]
 
 REST_FRAMEWORK = {
